@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daybook — a habit ledger</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%94%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark">▤</span>
+      <span class="brand-name serif">Daybook</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="today" type="button">Today</button>
+      <button class="nav-btn" data-view="overview" type="button">Ledger</button>
+      <button class="nav-btn" data-view="todo" type="button">To-do</button>
+    </nav>
+    <button class="new-habit-btn" id="openAdd" type="button">+ New habit</button>
+    <div class="rail-foot" id="railFoot"></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="weekday" id="weekdayLabel"></div>
+        <div class="fulldate serif" id="fulldateLabel"></div>
+      </div>
+      <div class="summary-chip" id="summaryChip"></div>
+    </header>
+
+    <section class="view" id="view-today">
+      <div class="habit-list" id="habitList"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="serif">No habits yet</span>
+        Add the first one you want to keep a record of.
+      </div>
+    </section>
+
+    <section class="view" id="view-overview" hidden>
+      <div class="ledger-list" id="ledgerList"></div>
+    </section>
+
+    <section class="view" id="view-todo" hidden>
+      <div class="todo-input-row">
+        <input id="todoInput" type="text" placeholder="Add a task…" maxlength="140" />
+        <button class="btn-solid" id="todoAdd" type="button">Add</button>
+      </div>
+      <div class="todo-list" id="todoList"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal">
+    <h2 class="serif">New habit</h2>
+    <div class="field">
+      <label for="habitName">Name</label>
+      <input id="habitName" type="text" placeholder="e.g. Stretch after waking up" maxlength="60" />
+    </div>
+    <div class="field">
+      <label for="habitCategory">Category</label>
+      <input id="habitCategory" type="text" list="categoryOptions" placeholder="e.g. Health (optional)" maxlength="30" />
+      <datalist id="categoryOptions"></datalist>
+    </div>
+    <div class="field">
+      <div class="field-label">Color</div>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div class="field">
+      <div class="field-label">Repeats</div>
+      <div class="chip-row" id="modeChips">
+        <button class="chip on" type="button" data-mode="daily">Every day</button>
+        <button class="chip" type="button" data-mode="days">Specific days</button>
+        <button class="chip" type="button" data-mode="weekly">X per week</button>
+      </div>
+      <div class="day-chips" id="dayChips" hidden></div>
+      <div id="weeklyPicker" hidden>
+        <div class="stepper">
+          <button type="button" id="weeklyMinus">−</button>
+          <span class="count mono" id="weeklyCount">3</span>
+          <button type="button" id="weeklyPlus">+</button>
+        </div>
+        <div class="field-hint">times a week, any days</div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelAdd" type="button">Cancel</button>
+      <button class="btn-solid" id="saveHabit" type="button" disabled>Add habit</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
